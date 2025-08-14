@@ -1,33 +1,43 @@
 package Inventario;
 
-import java.util.Scanner;
-
 public class Producto {
-
-	    public static void main(String[] args) {
-	        Scanner lector = new Scanner(System.in);
-
-	        System.out.print("Ingrese el precio total de la compra: ");
-	        
-	        if (lector.hasNextDouble()) { // Verifica que el usuario ingrese un número
-	            double precio = lector.nextDouble();
-
-	            if (precio > 0) {
-	                double iva = precio * 0.15;
-	                double totalConIVA = precio + iva;
-
-	                System.out.println("Precio sin IVA: " + precio);
-	                System.out.println("IVA (15%): " + iva);
-	                System.out.println("Precio con IVA: " + totalConIVA);
-	            } else {
-	                System.out.println("Precio inválido. Debe ser mayor que 0.");
-	            }
-	        } else {
-	            System.out.println("Entrada inválida. Por favor ingrese un número.");
-	        }
-
-	        lector.close();
-	    }
+		
+		String nombre;
+		Double precio;
+		Double iva;
+	   //Constructor
+		public Producto(String nombre, double precio, double iva) {
+			this.nombre= nombre;
+			this.precio= precio;
+			this.iva=iva;
+		}
+		
+		public String calcularIva() {
+			
+			if(iva==null || iva==0) {
+				
+				return "\n el producto "+this.nombre +" no tine IVA.\n PRECIO:" + this.precio + "$";
+			}else{
+				
+				return "\n El precio de "+ this.nombre+" con IVA es: "+ calcularPrecioIva()+ "$";
+				
+			}
+		}
+		
+		private double calcularPrecioIva() {
+			return (precio*(iva/100))+ precio ;
+		}
+		
+		
+		
+		//ejemplo de REGEX
+		public static boolean regex(){
+			String email ="mama@daomina.com";
+			boolean valido= email.matches(".*a$");
+			
+			return valido;
+		}
+		
 	}
 
 
